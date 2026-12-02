@@ -17,6 +17,7 @@ export default function PempAssessment() {
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-white">
+      <h1 className="sr-only">Brújula del Dolor Pélvico: cuestionario PEMP de mecanismos del dolor pélvico</h1>
       <StandaloneAppCloseButton
         onClick={closeAssessment}
         ariaLabel="Cerrar Brújula y volver a Apoyo al Paciente"

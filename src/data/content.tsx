@@ -1,33 +1,42 @@
 // Central content for REDEP Chile.
 import type { ReactNode } from 'react';
-import endometriosisSurgeryImage from '../assets/images/cirugias/c-endometriosis.png';
-import hysterectomyImage from '../assets/images/cirugias/c-histerectomia.png';
-import uterinePreservationImage from '../assets/images/cirugias/c-ablacion-preservacion-uterina.png';
-import ovarianSurgeryImage from '../assets/images/cirugias/c-.png';
-import fibroidsImage from '../assets/images/cirugias/c-miomas.png';
-import endometriosisProblemImage from '../assets/images/problemas/p-endometriosis.jpg';
-import adenomyosisProblemImage from '../assets/images/problemas/p-adenomiosis.png';
-import menstrualPainImage from '../assets/images/problemas/p-dolor-menstrual.png';
-import heavyBleedingImage from '../assets/images/problemas/p-sangrado.png';
-import pelvicPainImage from '../assets/images/problemas/p-dolor-pelvico.jpg';
-import sexualPainImage from '../assets/images/problemas/p-dolor-sexual.png';
-import andreaGutierrezImage from '../assets/images/equipo/Andrea Gutierrez.jpg';
-import camilaAlvallayImage from '../assets/images/equipo/Camila Alvallay.jpg';
-import denisseArayaImage from '../assets/images/equipo/Denisse Araya.jpg';
-import diegoDeLaBarraImage from '../assets/images/equipo/Diego de la Barra.png';
-import francibelFigueroaImage from '../assets/images/equipo/Francibel Figueroa.jpg';
-import karinBerkhoffImage from '../assets/images/equipo/karin.jpg';
-import macarenaFerrariImage from '../assets/images/equipo/Macarena Ferrari.jpg';
-import marciaAvendanoImage from '../assets/images/equipo/Marcia Avendaño.jpg';
-import mauricioImage from '../assets/images/equipo/Mauricio Correa D..jpg';
-import mauricioMobileImage from '../assets/images/equipo/Mauricio Correa D.-mobile.jpg';
-import octaviaIhnenImage from '../assets/images/equipo/Octavia Ihnen.jpg';
-import pedroFerrandImage from '../assets/images/equipo/Pedro Ferrand.jpg';
-import renanOrellanaImage from '../assets/images/equipo/Renan Orellana.png';
-import stephanieQuijadaImage from '../assets/images/equipo/Stephanie Quijada.jpg';
-import enzianThumbnailImage from '../assets/images/apoyo/enzian_thumbnail.png';
-import pempThumbnailImage from '../assets/images/apoyo/pemp_thumbnail.png';
-import manualThumbnailImage from '../assets/images/apoyo/manual_thumbnail.png';
+import endometriosisSurgeryImage from '../assets/images/cirugias/c-endometriosis.webp';
+import hysterectomyImage from '../assets/images/cirugias/c-histerectomia.webp';
+import uterinePreservationImage from '../assets/images/cirugias/c-ablacion-preservacion-uterina.webp';
+import ovarianSurgeryImage from '../assets/images/cirugias/c-cirugia-ovarica.webp';
+import fibroidsImage from '../assets/images/cirugias/c-miomas.webp';
+import endometriosisProblemImage from '../assets/images/problemas/p-endometriosis.webp';
+import adenomyosisProblemImage from '../assets/images/problemas/p-adenomiosis.webp';
+import menstrualPainImage from '../assets/images/problemas/p-dolor-menstrual.webp';
+import heavyBleedingImage from '../assets/images/problemas/p-sangrado.webp';
+import pelvicPainImage from '../assets/images/problemas/p-dolor-pelvico.webp';
+import sexualPainImage from '../assets/images/problemas/p-dolor-sexual.webp';
+import andreaGutierrezImage from '../assets/images/equipo/andrea-gutierrez.webp';
+import camilaAlvallayImage from '../assets/images/equipo/camila-alvallay.webp';
+import denisseArayaImage from '../assets/images/equipo/denisse-araya.webp';
+import diegoDeLaBarraImage from '../assets/images/equipo/diego-de-la-barra.webp';
+import francibelFigueroaImage from '../assets/images/equipo/francibel-figueroa.webp';
+import karinBerkhoffImage from '../assets/images/equipo/karin-berkhoff.webp';
+import macarenaFerrariImage from '../assets/images/equipo/macarena-ferrari.webp';
+import marciaAvendanoImage from '../assets/images/equipo/marcia-avendano.webp';
+import mauricioImage from '../assets/images/equipo/mauricio-correa-d.webp';
+import mauricioMobileImage from '../assets/images/equipo/mauricio-correa-d-mobile.webp';
+import octaviaIhnenImage from '../assets/images/equipo/octavia-ihnen.webp';
+import pedroFerrandImage from '../assets/images/equipo/pedro-ferrand.webp';
+import renanOrellanaImage from '../assets/images/equipo/renan-orellana.webp';
+import stephanieQuijadaImage from '../assets/images/equipo/stephanie-quijada.webp';
+import enzianThumbnailImage from '../assets/images/apoyo/enzian_thumbnail.webp';
+import pempThumbnailImage from '../assets/images/apoyo/pemp_thumbnail.webp';
+import manualThumbnailImage from '../assets/images/apoyo/manual_thumbnail.webp';
+import aboutSurgeryImage from '../assets/images/cirugias/c-endometriosis-2.webp';
+import aboutTherapyImage from '../assets/images/problemas/p-dolor-sexual.webp';
+import aboutResearchImage from '../assets/images/quienes_somos/investigacion.webp';
+import aboutTeamImage from '../assets/images/quienes_somos/redep_quienes_somos.webp';
+
+export type Faq = {
+  question: string;
+  answer: string;
+};
 
 type ClinicalProblemSection = {
   title: string;
@@ -41,6 +50,7 @@ type ClinicalProblem = {
   image: string;
   imageAlt: string;
   sections: ClinicalProblemSection[];
+  faq: Faq[];
 };
 
 type TeamMember = {
@@ -51,6 +61,77 @@ type TeamMember = {
   mobileImage?: string;
   imageAlt: string;
   featured?: boolean;
+};
+
+/** Public profiles. Leave a value empty to hide its icon; real URLs also feed structured data (sameAs). */
+export const SOCIAL_LINKS = {
+  whatsapp: 'https://wa.me/56951798699',
+  instagram: '',
+  youtube: '',
+};
+
+/**
+ * Medical-review attribution shown on the clinical pages and published as MedicalWebPage.reviewedBy.
+ * Keep `approved` false until a REDEP clinician has actually reviewed the clinical content
+ * (see SEO_CONTENT_REVIEW.md), then set the reviewer and the review date (YYYY-MM-DD).
+ */
+export const MEDICAL_REVIEW = {
+  approved: false,
+  reviewerName: 'Dr. Mauricio Correa Ph.D.',
+  reviewerRole: 'Director Clínico REDEP',
+  lastReviewed: '',
+};
+
+export const ABOUT = {
+  intro: [
+    'REDEP es una red especializada de profesionales dedicados al diagnóstico, tratamiento, cirugía, terapias de apoyo e investigación en endometriosis y dolor pélvico.',
+    'REDEP reúne profesionales de Santiago, Valdivia, Osorno y Puerto Montt para abordar enfermedades ginecológicas complejas con una mirada multidisciplinaria.',
+    'Creamos un plan pensado para cada paciente y para el momento clínico en que se encuentra.',
+  ],
+  image: aboutTeamImage,
+  imageAlt: 'Equipo de profesionales de REDEP Chile',
+  principles: [
+    'Atención especializada en endometriosis, adenomiosis y dolor pélvico persistente.',
+    'Decisiones clínicas compartidas, con indicación quirúrgica solo cuando corresponde.',
+    'Trabajo interdisciplinario entre cirugía, rehabilitación, apoyo clínico e investigación.',
+    'Acompañamiento orientado a recuperar función, calidad de vida y continuidad del cuidado.',
+  ],
+  mission: {
+    title: 'Acompañar con medicina especializada y decisiones claras.',
+    text: 'Entregar evaluación, tratamiento y seguimiento de alta calidad para pacientes con endometriosis y dolor pélvico, combinando evidencia, experiencia clínica y una relación respetuosa con cada persona.',
+  },
+  vision: {
+    title: 'Ser una red de referencia clínica y académica.',
+    text: 'Consolidar un modelo de atención que conecte el sur de Chile con investigación, formación y cirugía especializada, elevando el estándar de cuidado para condiciones pélvicas complejas.',
+  },
+  pillarsIntro:
+    'El plan puede incluir evaluación médica, cirugía, rehabilitación, apoyo terapéutico o seguimiento. La indicación depende del diagnóstico, los síntomas y los objetivos de la paciente.',
+  pillars: [
+    {
+      title: 'Cirugía especializada',
+      text: 'Evaluación quirúrgica, planificación y cirugía mínimamente invasiva para casos con indicación clara.',
+      locations: 'Valdivia',
+      note: 'Las cirugías se realizan en Valdivia con un equipo entrenado coordinado por el Doctor Mauricio Correa.',
+      image: aboutSurgeryImage,
+      imageAlt: 'Equipo quirúrgico realizando una cirugía laparoscópica',
+    },
+    {
+      title: 'Terapias de apoyo',
+      text: 'Rehabilitación, acompañamiento clínico y estrategias de apoyo para el manejo del dolor y la recuperación.',
+      locations: 'Puerto Montt, Osorno y Valdivia',
+      note: 'Las terapias se desarrollan en tres sedes del sur de Chile.',
+      image: aboutTherapyImage,
+      imageAlt: 'Imagen referencial de atención clínica para dolor pélvico',
+    },
+    {
+      title: 'Investigación',
+      text: 'Desarrollo de conocimiento clínico y académico para mejorar diagnóstico, tratamiento y seguimiento.',
+      locations: 'Santiago, Valdivia, Osorno y Puerto Montt',
+      note: 'La investigación conecta al equipo completo en las cuatro ciudades.',
+      image: aboutResearchImage,
+      imageAlt: 'Imagen referencial de investigación clínica',
+    },
+  ],
 };
 
 export const NAV_LINKS = [
@@ -66,6 +147,23 @@ export const NAV_LINKS = [
 export const SURGERIES = [
   {
     id: 'endometriosis-multidisciplinaria',
+    faq: [
+      {
+        question: '¿Cuándo se indica la cirugía de endometriosis?',
+        answer:
+          'Cuando el dolor no responde al tratamiento médico, cuando hay lesiones que comprometen órganos como intestino, vejiga, uréteres u ovarios, o en algunos casos de infertilidad. La decisión se toma en conjunto contigo, después de mapear la enfermedad.',
+      },
+      {
+        question: '¿Por qué una cirugía multidisciplinaria?',
+        answer:
+          'La endometriosis profunda puede afectar varios órganos. Operar con ginecología, urología, coloproctología y otros especialistas en un mismo tiempo quirúrgico permite resecar las lesiones de forma completa y segura.',
+      },
+      {
+        question: '¿Cómo es la recuperación?',
+        answer:
+          'La cirugía se realiza por laparoscopía (mínima invasión), lo que reduce el dolor posoperatorio y acorta la recuperación. El tiempo exacto depende de la extensión de la enfermedad; la prehabilitación y la kinesiología de piso pélvico posterior ayudan a sostener el resultado.',
+      },
+    ],
     title: 'Cirugía de endometriosis',
     detailTitle: 'Cirugía de endometriosis multidisciplinaria',
     intro:
@@ -98,8 +196,6 @@ export const SURGERIES = [
         text: 'Kinesiología de piso pélvico y seguimiento para sostener el resultado.',
       },
     ],
-    callout:
-      '[Nota destacada: No todos los casos de endometriosis requieren cirugía. Texto de relleno que refuerza el enfoque personalizado y la decisión compartida con la paciente.]',
     reference: {
       label: 'Guía informativa para el acompañamiento en el manejo quirúrgico de la endometriosis (SOCHOG)',
       href: 'https://sochog.cl/wp-content/uploads/2025/02/GUIA-INFORMATIVA-PARA-EL-ACOMPANAMIENTO-EN-EL-MANEJO-QUIRURGICO-DE-LA-ENDOMETRIOSIS-1.pdf',
@@ -108,6 +204,23 @@ export const SURGERIES = [
   },
   {
     id: 'histerectomia',
+    faq: [
+      {
+        question: '¿La histerectomía produce menopausia?',
+        answer:
+          'No, si se conservan los ovarios. Sacar el útero detiene las menstruaciones, pero la función hormonal depende de los ovarios. Siempre que es posible, los conservamos.',
+      },
+      {
+        question: '¿La histerectomía cura la endometriosis?',
+        answer:
+          'No. La histerectomía resuelve problemas que nacen del útero, como la adenomiosis o los miomas, pero las lesiones de endometriosis están fuera del útero y requieren una resección específica.',
+      },
+      {
+        question: '¿Cómo se realiza la histerectomía?',
+        answer:
+          'Siempre que es posible, por mínima invasión (laparoscopía o vía vaginal), con menos dolor y una recuperación más rápida que la cirugía abierta.',
+      },
+    ],
     title: 'Histerectomía (remoción del útero)',
     intro:
       'Una opción para casos específicos. Nunca la primera respuesta, nunca automática.',
@@ -137,6 +250,18 @@ export const SURGERIES = [
   },
   {
     id: 'preservacion-uterina',
+    faq: [
+      {
+        question: '¿Qué es la ablación endometrial?',
+        answer:
+          'Es un procedimiento por histeroscopía que trata el revestimiento interno del útero para disminuir el sangrado menstrual abundante. Se indica solo cuando ya no se desea un embarazo.',
+      },
+      {
+        question: '¿Se puede tratar la adenomiosis sin sacar el útero?',
+        answer:
+          'En casos seleccionados, sí: el tratamiento médico y la resección laparoscópica de la adenomiosis focal permiten conservar el útero.',
+      },
+    ],
     title: 'Cirugía de preservación uterina',
     intro:
       'La mayoría de las condiciones uterinas pueden tratarse conservando el útero.',
@@ -155,6 +280,18 @@ export const SURGERIES = [
   },
   {
     id: 'cirugia-ovarica',
+    faq: [
+      {
+        question: '¿Todos los quistes ováricos se operan?',
+        answer:
+          'No. Muchos quistes son funcionales y desaparecen solos, por lo que basta con controlarlos con ecografía. Se considera la cirugía cuando el quiste crece, causa síntomas, tiene características sospechosas o es un endometrioma con indicación quirúrgica.',
+      },
+      {
+        question: '¿La cirugía de un quiste afecta la reserva ovárica?',
+        answer:
+          'Puede afectarla. Por eso el objetivo es retirar el quiste preservando la mayor cantidad posible de tejido ovárico sano, especialmente si deseas un embarazo.',
+      },
+    ],
     title: 'Cirugía ovárica (quistes ováricos)',
     intro:
       'Algunos quistes solo requieren observación; otros, cirugía. Una evaluación especializada define la conducta. Cuando se opera, el objetivo es retirar el quiste preservando el ovario siempre que sea posible.',
@@ -163,6 +300,18 @@ export const SURGERIES = [
   },
   {
     id: 'miomas',
+    faq: [
+      {
+        question: '¿Los miomas son cáncer?',
+        answer:
+          'No. Los miomas son tumores benignos del músculo uterino y son muy frecuentes. Muchos no dan síntomas y solo requieren control.',
+      },
+      {
+        question: '¿Cuándo se operan los miomas?',
+        answer:
+          'Cuando causan sangrado abundante, dolor, presión sobre otros órganos o afectan la fertilidad. Según su tamaño y ubicación se extraen por histeroscopía o laparoscopía (miomectomía), conservando el útero si así lo deseas.',
+      },
+    ],
     title: 'Miomas',
     intro:
       'Tumores benignos del músculo uterino. Pueden causar sangrado abundante, presión pélvica o infertilidad — o no dar síntomas. Se pueden extraer por laparoscopía o histeroscopía sin quitar el útero cuando se desea preservarlo. El tratamiento es a tu medida.',
@@ -174,6 +323,28 @@ export const SURGERIES = [
 export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
   {
     id: 'endometriosis',
+    faq: [
+      {
+        question: '¿Qué tan frecuente es la endometriosis?',
+        answer:
+          'Se estima que afecta a alrededor de 1 de cada 10 mujeres en edad reproductiva. Aun así, el diagnóstico suele tardar años, porque el dolor menstrual intenso se normaliza con frecuencia.',
+      },
+      {
+        question: '¿Cómo se diagnostica la endometriosis?',
+        answer:
+          'El diagnóstico parte de una evaluación clínica detallada de tus síntomas. La ecografía transvaginal realizada por un especialista entrenado y la resonancia magnética con protocolo de endometriosis permiten detectar y mapear muchas lesiones sin necesidad de cirugía. La laparoscopía diagnóstica se reserva para casos seleccionados.',
+      },
+      {
+        question: '¿La endometriosis siempre requiere cirugía?',
+        answer:
+          'No. La mayoría de las pacientes se maneja con tratamiento médico (hormonal y analgésico), kinesiología de piso pélvico y un plan de manejo del dolor. La cirugía se indica cuando hay lesiones que comprometen órganos, dolor que no responde al tratamiento o en algunos casos de infertilidad.',
+      },
+      {
+        question: '¿La endometriosis afecta la fertilidad?',
+        answer:
+          'Puede dificultar el embarazo en algunas mujeres, pero muchas pacientes con endometriosis se embarazan de forma espontánea o con apoyo. Si buscas un embarazo, el plan se coordina con especialistas en fertilidad.',
+      },
+    ],
     title: 'Endometriosis',
     description:
       'Tejido similar al endometrio que crece fuera del útero: ovarios, peritoneo, vejiga, intestino y más.',
@@ -198,6 +369,23 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
   },
   {
     id: 'adenomiosis',
+    faq: [
+      {
+        question: '¿Cuál es la diferencia entre adenomiosis y endometriosis?',
+        answer:
+          'En la adenomiosis el tejido similar al endometrio crece dentro de la pared muscular del útero; en la endometriosis crece fuera del útero. Pueden presentarse juntas y ambas causan dolor menstrual y pélvico.',
+      },
+      {
+        question: '¿Cómo se trata la adenomiosis?',
+        answer:
+          'Según tus síntomas y si deseas un embarazo: tratamiento hormonal (por ejemplo, dispositivo intrauterino con levonorgestrel o progestágenos), manejo del dolor y, en casos seleccionados, procedimientos conservadores. La histerectomía es la solución definitiva, pero solo se plantea cuando ya no se busca un embarazo y otros tratamientos no han dado resultado.',
+      },
+      {
+        question: '¿Se puede tener hijos con adenomiosis?',
+        answer:
+          'Sí, muchas mujeres con adenomiosis logran embarazos. En algunos casos puede asociarse a mayor dificultad para concebir, por lo que conviene planificar el tratamiento con el equipo.',
+      },
+    ],
     title: 'Adenomiosis',
     description:
       'Tejido endometrial dentro del músculo uterino: el útero se agranda, se vuelve más sensible y se contrae con dolor.',
@@ -211,6 +399,23 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
   },
   {
     id: 'dolor-menstrual-invalidante',
+    faq: [
+      {
+        question: '¿Cuándo el dolor menstrual deja de ser normal?',
+        answer:
+          'Cuando te obliga a faltar al colegio, la universidad o el trabajo, no mejora con analgésicos comunes, empeora con los años o se acompaña de dolor sexual, intestinal o urinario. Esos son motivos para consultar.',
+      },
+      {
+        question: '¿Qué diferencia hay entre el dolor menstrual primario y el secundario?',
+        answer:
+          'El primario no se asocia a una enfermedad pélvica y suele responder a antiinflamatorios u hormonas. El secundario se debe a una causa como endometriosis, adenomiosis o miomas, y requiere estudiarla para tratarla.',
+      },
+      {
+        question: '¿Qué exámenes se hacen para estudiar el dolor menstrual?',
+        answer:
+          'Una entrevista clínica, un examen ginecológico y habitualmente una ecografía ginecológica especializada. Según los hallazgos, puede complementarse con una resonancia magnética.',
+      },
+    ],
     title: 'Dolor menstrual invalidante',
     description:
       'El dolor que te impide estudiar, trabajar o dormir no es normal.',
@@ -223,6 +428,23 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
   },
   {
     id: 'sangrado-menstrual-abundante',
+    faq: [
+      {
+        question: '¿Cómo saber si mi sangrado menstrual es abundante?',
+        answer:
+          'Algunas señales: cambiar toalla o tampón cada una o dos horas, usar doble protección, mancharte de noche, expulsar coágulos grandes, tener reglas de más de siete días o sentir cansancio por anemia.',
+      },
+      {
+        question: '¿Qué exámenes se piden por sangrado abundante?',
+        answer:
+          'Habitualmente un hemograma para descartar anemia, un estudio hormonal según el caso y una ecografía ginecológica para buscar causas estructurales como miomas, pólipos o adenomiosis.',
+      },
+      {
+        question: '¿Qué tratamientos existen para el sangrado menstrual abundante?',
+        answer:
+          'Dependen de la causa y de si deseas un embarazo: tratamientos hormonales y no hormonales, dispositivo intrauterino con levonorgestrel, procedimientos por histeroscopía (como la resección de pólipos o la ablación endometrial) o cirugía en casos seleccionados.',
+      },
+    ],
     title: 'Sangrado menstrual abundante',
     description:
       'No hay que normalizarlo cuando afecta tu vida.',
@@ -236,6 +458,23 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
   },
   {
     id: 'dolor-pelvico-persistente',
+    faq: [
+      {
+        question: '¿Qué se considera dolor pélvico persistente o crónico?',
+        answer:
+          'Es el dolor en la pelvis que dura seis meses o más, sea continuo o intermitente, y esté o no relacionado con la menstruación.',
+      },
+      {
+        question: '¿Por qué el tratamiento del dolor pélvico es multidisciplinario?',
+        answer:
+          'Porque el dolor persistente suele tener varios mecanismos a la vez: lesiones como la endometriosis, tensión del piso pélvico, sensibilización del sistema nervioso y factores vesicales o intestinales. Tratar solo uno rara vez basta; por eso combinamos ginecología, kinesiología, manejo del dolor, psicología y nutrición.',
+      },
+      {
+        question: '¿Qué es la sensibilización del dolor?',
+        answer:
+          'Cuando el dolor se mantiene en el tiempo, el sistema nervioso puede volverse más sensible y amplificar las señales de dolor, incluso después de tratar la causa inicial. Reconocerlo permite sumar tratamientos específicos para ese mecanismo.',
+      },
+    ],
     title: 'Dolor pélvico persistente',
     description: (
       <>
@@ -259,6 +498,23 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
   },
   {
     id: 'dolor-actividad-sexual',
+    faq: [
+      {
+        question: '¿Es normal sentir dolor durante las relaciones sexuales?',
+        answer:
+          'No. El dolor durante o después del sexo (dispareunia) es frecuente, pero no es normal y tiene tratamiento. Consultar es el primer paso.',
+      },
+      {
+        question: '¿Qué causas puede tener el dolor sexual?',
+        answer:
+          'El dolor superficial suele relacionarse con el piso pélvico, la vulva o la vagina; el dolor profundo puede asociarse a endometriosis profunda, adenomiosis o sensibilización del dolor. Muchas veces coexisten varias causas.',
+      },
+      {
+        question: '¿Cómo ayuda la kinesiología de piso pélvico?',
+        answer:
+          'Permite relajar y reeducar los músculos del piso pélvico, disminuir la hipersensibilidad y recuperar la función sexual de forma gradual, junto al tratamiento médico cuando corresponde.',
+      },
+    ],
     title: 'Dolor en actividad sexual',
     description: (
       <>

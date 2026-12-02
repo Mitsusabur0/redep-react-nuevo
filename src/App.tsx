@@ -11,6 +11,8 @@ import Equipo from './pages/Equipo';
 import Contacto from './pages/Contacto';
 import EnzianModel from './pages/EnzianModel';
 import PempAssessment from './pages/PempAssessment';
+import NotFound from './pages/NotFound';
+import { usePageMeta } from './seo/usePageMeta';
 
 const routerBasename = import.meta.env.BASE_URL === '/' ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '');
 const modelPath = '/apoyo-al-paciente/modelo-enzian';
@@ -24,10 +26,12 @@ function App() {
   );
 }
 
-function AppShell() {
+/** The route tree, shared by the browser app and the build-time prerenderer (src/entry-server.tsx). */
+export function AppShell() {
   const location = useLocation();
   const currentPath = location.pathname.replace(/\/$/, '');
   const isStandaloneAppRoute = currentPath === modelPath || currentPath === pempPath;
+  usePageMeta();
 
   return (
     <>
@@ -45,7 +49,7 @@ function AppShell() {
             <Route path="/apoyo-al-paciente/pemp" element={<PempAssessment />} />
             <Route path="/equipo" element={<Equipo />} />
             <Route path="/contacto" element={<Contacto />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         {!isStandaloneAppRoute && <Footer />}

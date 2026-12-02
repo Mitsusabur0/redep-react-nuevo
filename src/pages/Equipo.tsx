@@ -66,6 +66,7 @@ function MemberCard({
             alt={member.imageAlt}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
           <div
             className="pointer-events-none absolute inset-0 bg-black/15 transition-opacity duration-300 group-hover:opacity-0"
@@ -78,6 +79,8 @@ function MemberCard({
           <p className="mt-1 text-sm font-medium text-sage-700">{member.role}</p>
         </div>
       </button>
+      {/* The bio also lives in the page markup so credentials are readable without opening the profile dialog. */}
+      <div hidden>{member.bio}</div>
     </article>
   );
 }

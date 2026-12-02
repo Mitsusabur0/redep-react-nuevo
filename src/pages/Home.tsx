@@ -6,8 +6,8 @@ import { EndometriosisAdenomyosisDiagram } from '../components/EndometriosisAden
 import { SectionHeader } from '../components/SectionHeader';
 import { useReveal } from '../hooks/useReveal';
 import { SURGERIES, CLINICAL_PROBLEMS, TEAM } from '../data/content';
-import heroImage from '../assets/images/home/h-hero.png';
-import patientSupportImage from '../assets/images/home/h-pasos_cirugia_palette_highres-scaled.png';
+import heroImage from '../assets/images/home/h-hero.webp';
+import patientSupportImage from '../assets/images/home/h-pasos_cirugia_palette_highres-scaled.webp';
 
 export default function Home() {
   return (
@@ -54,10 +54,10 @@ function ConditionsComparison() {
 }
 
 function Hero() {
-  const { ref, visible } = useReveal();
+  // No reveal animation here: the heading and hero image are the largest paint and must not wait for JS.
   return (
     <section className="relative overflow-hidden bg-sand-50 pt-28 pb-16 md:pt-40 md:pb-24">
-      <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''} container-page relative`}>
+      <div className="container-page relative">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <span className="eyebrow mb-5 md:text-sm">
@@ -80,9 +80,11 @@ function Hero() {
             <div className="relative overflow-hidden rounded-2xl shadow-lift ring-1 ring-sand-200">
               <img
                 src={heroImage}
-                alt="Imagen ilustrativa del equipo clínico de REDEP Chile"
+                alt="Ilustración del aparato reproductor femenino y del recorrido de atención de REDEP Chile"
                 className="h-full w-full object-cover"
-                loading="eager"
+                width={786}
+                height={1086}
+                {...{ fetchpriority: 'high' }}
               />
             </div>
           </div>
@@ -146,9 +148,12 @@ function SurgeryTeaser() {
         <div className="mt-12 hidden sm:block md:mt-16">
           <img
             src={patientSupportImage}
-            alt="Ilustración del recorrido de cirugía"
+            alt="Ilustración del recorrido de cirugía: síntomas, diagnóstico, indicación, prehabilitación, cirugía y rehabilitación"
             className="w-full"
+            width={2000}
+            height={201}
             loading="lazy"
+            decoding="async"
           />
         </div>
       </div>

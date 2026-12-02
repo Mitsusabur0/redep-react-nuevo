@@ -4,44 +4,7 @@ import {
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
 import { useReveal } from '../hooks/useReveal';
-import surgeryImage from '../assets/images/cirugias/c-endometriosis-2.jpg';
-import therapyImage from '../assets/images/problemas/p-dolor-sexual.png';
-import researchImage from '../assets/images/quienes_somos/investigacion.png';
-import quienesSomosImage from '../assets/images/quienes_somos/redep_quienes_somos.png';
-
-const pillars = [
-  {
-    title: 'Cirugía especializada',
-    text: 'Evaluación quirúrgica, planificación y cirugía mínimamente invasiva para casos con indicación clara.',
-    locations: 'Valdivia',
-    note: 'Las cirugías se realizan en Valdivia con un equipo entrenado coordinado por el Doctor Mauricio Correa.',
-    image: surgeryImage,
-    imageAlt: 'Equipo quirúrgico realizando una cirugía laparoscópica',
-  },
-  {
-    title: 'Terapias de apoyo',
-    text: 'Rehabilitación, acompañamiento clínico y estrategias de apoyo para el manejo del dolor y la recuperación.',
-    locations: 'Puerto Montt, Osorno y Valdivia',
-    note: 'Las terapias se desarrollan en tres sedes del sur de Chile.',
-    image: therapyImage,
-    imageAlt: 'Imagen referencial de atención clínica para dolor pélvico',
-  },
-  {
-    title: 'Investigación',
-    text: 'Desarrollo de conocimiento clínico y académico para mejorar diagnóstico, tratamiento y seguimiento.',
-    locations: 'Santiago, Valdivia, Osorno y Puerto Montt',
-    note: 'La investigación conecta al equipo completo en las cuatro ciudades.',
-    image: researchImage,
-    imageAlt: 'Imagen referencial de investigación clínica',
-  },
-];
-
-const principles = [
-  'Atención especializada en endometriosis, adenomiosis y dolor pélvico persistente.',
-  'Decisiones clínicas compartidas, con indicación quirúrgica solo cuando corresponde.',
-  'Trabajo interdisciplinario entre cirugía, rehabilitación, apoyo clínico e investigación.',
-  'Acompañamiento orientado a recuperar función, calidad de vida y continuidad del cuidado.',
-];
+import { ABOUT } from '../data/content';
 
 export default function QuienesSomos() {
   return (
@@ -54,42 +17,35 @@ export default function QuienesSomos() {
 }
 
 function HeroSection() {
-  const { ref, visible } = useReveal();
   return (
     <section className="bg-sand-50 pt-28 pb-16 md:pt-36 md:pb-24">
-      <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''} container-page`}>
+      <div className="container-page">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.72fr]">
           <div>
             <h1 className="text-3xl font-semibold leading-[1.1] text-[#103F3F] sm:text-4xl md:text-5xl">
               Quiénes Somos
             </h1>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-600">
-              <p>
-                REDEP es una red especializada de profesionales dedicados al
-                diagnóstico, tratamiento, cirugía, terapias de apoyo e investigación en endometriosis y dolor pélvico.
-              </p>
-              <p>
-                REDEP reúne profesionales de Santiago, Valdivia, Osorno y Puerto Montt para abordar enfermedades
-                ginecológicas complejas con una mirada multidisciplinaria.
-              </p>
-              <p>
-                Creamos un plan pensado para cada paciente y para el momento clínico en que se encuentra.
-              </p>
+              {ABOUT.intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </div>
 
           <div className="relative overflow-hidden rounded-4xl shadow-lift ring-1 ring-sand-200">
             <img
-              src={quienesSomosImage}
-              alt="Equipo de profesionales de REDEP Chile"
+              src={ABOUT.image}
+              alt={ABOUT.imageAlt}
               className="aspect-square h-full w-full object-cover"
-              loading="eager"
+              width={1122}
+              height={1122}
+              {...{ fetchpriority: 'high' }}
             />
           </div>
         </div>
 
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.map((item) => (
+          {ABOUT.principles.map((item) => (
             <div key={item} className="rounded-2xl bg-inherit p-5 shadow-soft ring-1 ring-sand-200">
               <CheckCircle2 className="mb-3 h-5 w-5 text-sage-600" />
               <p className="text-sm leading-relaxed text-ink-700">{item}</p>
@@ -106,16 +62,8 @@ function MissionVisionSection() {
     <section className="bg-sand-100 py-16 md:py-24">
       <div className="container-page">
         <div className="grid gap-6 md:grid-cols-2">
-          <StatementCard
-            eyebrow="Misión"
-            title="Acompañar con medicina especializada y decisiones claras."
-            text="Entregar evaluación, tratamiento y seguimiento de alta calidad para pacientes con endometriosis y dolor pélvico, combinando evidencia, experiencia clínica y una relación respetuosa con cada persona."
-          />
-          <StatementCard
-            eyebrow="Visión"
-            title="Ser una red de referencia clínica y académica."
-            text="Consolidar un modelo de atención que conecte el sur de Chile con investigación, formación y cirugía especializada, elevando el estándar de cuidado para condiciones pélvicas complejas."
-          />
+          <StatementCard eyebrow="Misión" title={ABOUT.mission.title} text={ABOUT.mission.text} />
+          <StatementCard eyebrow="Visión" title={ABOUT.vision.title} text={ABOUT.vision.text} />
         </div>
       </div>
     </section>
@@ -129,12 +77,12 @@ function PillarsSection() {
         <SectionHeader
           eyebrow="Qué hacemos"
           title="Tres líneas de trabajo, un mismo objetivo clínico"
-          intro="El plan puede incluir evaluación médica, cirugía, rehabilitación, apoyo terapéutico o seguimiento. La indicación depende del diagnóstico, los síntomas y los objetivos de la paciente."
+          intro={ABOUT.pillarsIntro}
           className="[&_h2]:text-[#103F3F]"
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {pillars.map((pillar) => (
+          {ABOUT.pillars.map((pillar) => (
             <PillarCard key={pillar.title} pillar={pillar} />
           ))}
         </div>
@@ -143,7 +91,7 @@ function PillarsSection() {
   );
 }
 
-function PillarCard({ pillar }: { pillar: (typeof pillars)[number] }) {
+function PillarCard({ pillar }: { pillar: (typeof ABOUT.pillars)[number] }) {
   const { ref, visible } = useReveal();
 
   return (
@@ -157,6 +105,7 @@ function PillarCard({ pillar }: { pillar: (typeof pillars)[number] }) {
           alt={pillar.imageAlt}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-ink-900/10" aria-hidden />
       </div>

@@ -8,12 +8,13 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/validate-contact-build-env.mjs && vite build && node scripts/package-contact-form.mjs",
+    "build": "node scripts/validate-contact-build-env.mjs && vite build && node scripts/prerender.mjs && node scripts/package-contact-form.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "test:php": "php server/tests/config_validation_test.php && php server/tests/rate_limiter_test.php && php server/tests/http_integration_test.php",
-    "test:smtp-connectivity": "php server/tests/smtp_connectivity_test.php"
+    "test:smtp-connectivity": "php server/tests/smtp_connectivity_test.php",
+    "optimize-images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",
@@ -32,6 +33,7 @@
     "eslint-plugin-react-refresh": "^0.4.26",
     "globals": "^15.9.0",
     "postcss": "^8.4.35",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.67.0",
