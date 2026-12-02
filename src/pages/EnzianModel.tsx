@@ -16,10 +16,12 @@ export default function EnzianModel() {
   };
 
   return (
-    <div className="relative bg-white" style={{ minHeight: '100dvh', width: '100%' }}>
+    <div className="enzian-app relative bg-white" style={{ minHeight: '100dvh', width: '100%' }}>
       <StandaloneAppCloseButton
         onClick={closeModel}
         ariaLabel="Cerrar modelo y volver a Apoyo al Paciente"
+        tone="light"
+        compact
       />
       <EnzianApp />
     </div>

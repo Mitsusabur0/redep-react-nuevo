@@ -24,3 +24,6 @@ dist-ssr
 contact-form-private/
 server/config.php
 **/rate-limits.json
+
+# Local backups (not tracked)
+_backup/

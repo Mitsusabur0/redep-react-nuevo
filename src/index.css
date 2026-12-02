@@ -98,3 +98,20 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Enzian 3D model (src/features/enzian): it was built as a standalone page, so restore the
+   browser defaults it was designed against instead of the site's typography. */
+.enzian-app {
+  color: #000;
+  line-height: normal;
+  -webkit-font-smoothing: auto;
+}
+.enzian-app * {
+  -webkit-tap-highlight-color: transparent;
+}
+.enzian-app h1 {
+  font-family: inherit;
+  font-weight: 700;
+  color: inherit;
+  letter-spacing: normal;
+}
