@@ -149,16 +149,6 @@ export const SURGERIES = [
     id: 'endometriosis-multidisciplinaria',
     faq: [
       {
-        question: '¿Cuándo se indica la cirugía de endometriosis?',
-        answer:
-          'Cuando el dolor no responde al tratamiento médico, cuando hay lesiones que comprometen órganos como intestino, vejiga, uréteres u ovarios, o en algunos casos de infertilidad. La decisión se toma en conjunto contigo, después de mapear la enfermedad.',
-      },
-      {
-        question: '¿Por qué una cirugía multidisciplinaria?',
-        answer:
-          'La endometriosis profunda puede afectar varios órganos. Operar con ginecología, urología, coloproctología y otros especialistas en un mismo tiempo quirúrgico permite resecar las lesiones de forma completa y segura.',
-      },
-      {
         question: '¿Cómo es la recuperación?',
         answer:
           'La cirugía se realiza por laparoscopía (mínima invasión), lo que reduce el dolor posoperatorio y acorta la recuperación. El tiempo exacto depende de la extensión de la enfermedad; la prehabilitación y la kinesiología de piso pélvico posterior ayudan a sostener el resultado.',
@@ -215,11 +205,6 @@ export const SURGERIES = [
         answer:
           'No. La histerectomía resuelve problemas que nacen del útero, como la adenomiosis o los miomas, pero las lesiones de endometriosis están fuera del útero y requieren una resección específica.',
       },
-      {
-        question: '¿Cómo se realiza la histerectomía?',
-        answer:
-          'Siempre que es posible, por mínima invasión (laparoscopía o vía vaginal), con menos dolor y una recuperación más rápida que la cirugía abierta.',
-      },
     ],
     title: 'Histerectomía (remoción del útero)',
     intro:
@@ -252,11 +237,6 @@ export const SURGERIES = [
     id: 'preservacion-uterina',
     faq: [
       {
-        question: '¿Qué es la ablación endometrial?',
-        answer:
-          'Es un procedimiento por histeroscopía que trata el revestimiento interno del útero para disminuir el sangrado menstrual abundante. Se indica solo cuando ya no se desea un embarazo.',
-      },
-      {
         question: '¿Se puede tratar la adenomiosis sin sacar el útero?',
         answer:
           'En casos seleccionados, sí: el tratamiento médico y la resección laparoscópica de la adenomiosis focal permiten conservar el útero.',
@@ -280,18 +260,7 @@ export const SURGERIES = [
   },
   {
     id: 'cirugia-ovarica',
-    faq: [
-      {
-        question: '¿Todos los quistes ováricos se operan?',
-        answer:
-          'No. Muchos quistes son funcionales y desaparecen solos, por lo que basta con controlarlos con ecografía. Se considera la cirugía cuando el quiste crece, causa síntomas, tiene características sospechosas o es un endometrioma con indicación quirúrgica.',
-      },
-      {
-        question: '¿La cirugía de un quiste afecta la reserva ovárica?',
-        answer:
-          'Puede afectarla. Por eso el objetivo es retirar el quiste preservando la mayor cantidad posible de tejido ovárico sano, especialmente si deseas un embarazo.',
-      },
-    ],
+    faq: [],
     title: 'Cirugía ovárica (quistes ováricos)',
     intro:
       'Algunos quistes solo requieren observación; otros, cirugía. Una evaluación especializada define la conducta. Cuando se opera, el objetivo es retirar el quiste preservando el ovario siempre que sea posible.',
@@ -306,11 +275,6 @@ export const SURGERIES = [
         answer:
           'No. Los miomas son tumores benignos del músculo uterino y son muy frecuentes. Muchos no dan síntomas y solo requieren control.',
       },
-      {
-        question: '¿Cuándo se operan los miomas?',
-        answer:
-          'Cuando causan sangrado abundante, dolor, presión sobre otros órganos o afectan la fertilidad. Según su tamaño y ubicación se extraen por histeroscopía o laparoscopía (miomectomía), conservando el útero si así lo deseas.',
-      },
     ],
     title: 'Miomas',
     intro:
@@ -323,28 +287,7 @@ export const SURGERIES = [
 export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
   {
     id: 'endometriosis',
-    faq: [
-      {
-        question: '¿Qué tan frecuente es la endometriosis?',
-        answer:
-          'Se estima que afecta a alrededor de 1 de cada 10 mujeres en edad reproductiva. Aun así, el diagnóstico suele tardar años, porque el dolor menstrual intenso se normaliza con frecuencia.',
-      },
-      {
-        question: '¿Cómo se diagnostica la endometriosis?',
-        answer:
-          'El diagnóstico parte de una evaluación clínica detallada de tus síntomas. La ecografía transvaginal realizada por un especialista entrenado y la resonancia magnética con protocolo de endometriosis permiten detectar y mapear muchas lesiones sin necesidad de cirugía. La laparoscopía diagnóstica se reserva para casos seleccionados.',
-      },
-      {
-        question: '¿La endometriosis siempre requiere cirugía?',
-        answer:
-          'No. La mayoría de las pacientes se maneja con tratamiento médico (hormonal y analgésico), kinesiología de piso pélvico y un plan de manejo del dolor. La cirugía se indica cuando hay lesiones que comprometen órganos, dolor que no responde al tratamiento o en algunos casos de infertilidad.',
-      },
-      {
-        question: '¿La endometriosis afecta la fertilidad?',
-        answer:
-          'Puede dificultar el embarazo en algunas mujeres, pero muchas pacientes con endometriosis se embarazan de forma espontánea o con apoyo. Si buscas un embarazo, el plan se coordina con especialistas en fertilidad.',
-      },
-    ],
+    faq: [],
     title: 'Endometriosis',
     description:
       'Tejido similar al endometrio que crece fuera del útero: ovarios, peritoneo, vejiga, intestino y más.',
@@ -375,16 +318,6 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
         answer:
           'En la adenomiosis el tejido similar al endometrio crece dentro de la pared muscular del útero; en la endometriosis crece fuera del útero. Pueden presentarse juntas y ambas causan dolor menstrual y pélvico.',
       },
-      {
-        question: '¿Cómo se trata la adenomiosis?',
-        answer:
-          'Según tus síntomas y si deseas un embarazo: tratamiento hormonal (por ejemplo, dispositivo intrauterino con levonorgestrel o progestágenos), manejo del dolor y, en casos seleccionados, procedimientos conservadores. La histerectomía es la solución definitiva, pero solo se plantea cuando ya no se busca un embarazo y otros tratamientos no han dado resultado.',
-      },
-      {
-        question: '¿Se puede tener hijos con adenomiosis?',
-        answer:
-          'Sí, muchas mujeres con adenomiosis logran embarazos. En algunos casos puede asociarse a mayor dificultad para concebir, por lo que conviene planificar el tratamiento con el equipo.',
-      },
     ],
     title: 'Adenomiosis',
     description:
@@ -405,16 +338,6 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
         answer:
           'Cuando te obliga a faltar al colegio, la universidad o el trabajo, no mejora con analgésicos comunes, empeora con los años o se acompaña de dolor sexual, intestinal o urinario. Esos son motivos para consultar.',
       },
-      {
-        question: '¿Qué diferencia hay entre el dolor menstrual primario y el secundario?',
-        answer:
-          'El primario no se asocia a una enfermedad pélvica y suele responder a antiinflamatorios u hormonas. El secundario se debe a una causa como endometriosis, adenomiosis o miomas, y requiere estudiarla para tratarla.',
-      },
-      {
-        question: '¿Qué exámenes se hacen para estudiar el dolor menstrual?',
-        answer:
-          'Una entrevista clínica, un examen ginecológico y habitualmente una ecografía ginecológica especializada. Según los hallazgos, puede complementarse con una resonancia magnética.',
-      },
     ],
     title: 'Dolor menstrual invalidante',
     description:
@@ -428,23 +351,7 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
   },
   {
     id: 'sangrado-menstrual-abundante',
-    faq: [
-      {
-        question: '¿Cómo saber si mi sangrado menstrual es abundante?',
-        answer:
-          'Algunas señales: cambiar toalla o tampón cada una o dos horas, usar doble protección, mancharte de noche, expulsar coágulos grandes, tener reglas de más de siete días o sentir cansancio por anemia.',
-      },
-      {
-        question: '¿Qué exámenes se piden por sangrado abundante?',
-        answer:
-          'Habitualmente un hemograma para descartar anemia, un estudio hormonal según el caso y una ecografía ginecológica para buscar causas estructurales como miomas, pólipos o adenomiosis.',
-      },
-      {
-        question: '¿Qué tratamientos existen para el sangrado menstrual abundante?',
-        answer:
-          'Dependen de la causa y de si deseas un embarazo: tratamientos hormonales y no hormonales, dispositivo intrauterino con levonorgestrel, procedimientos por histeroscopía (como la resección de pólipos o la ablación endometrial) o cirugía en casos seleccionados.',
-      },
-    ],
+    faq: [],
     title: 'Sangrado menstrual abundante',
     description:
       'No hay que normalizarlo cuando afecta tu vida.',
@@ -459,11 +366,6 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
   {
     id: 'dolor-pelvico-persistente',
     faq: [
-      {
-        question: '¿Qué se considera dolor pélvico persistente o crónico?',
-        answer:
-          'Es el dolor en la pelvis que dura seis meses o más, sea continuo o intermitente, y esté o no relacionado con la menstruación.',
-      },
       {
         question: '¿Por qué el tratamiento del dolor pélvico es multidisciplinario?',
         answer:
@@ -503,16 +405,6 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
         question: '¿Es normal sentir dolor durante las relaciones sexuales?',
         answer:
           'No. El dolor durante o después del sexo (dispareunia) es frecuente, pero no es normal y tiene tratamiento. Consultar es el primer paso.',
-      },
-      {
-        question: '¿Qué causas puede tener el dolor sexual?',
-        answer:
-          'El dolor superficial suele relacionarse con el piso pélvico, la vulva o la vagina; el dolor profundo puede asociarse a endometriosis profunda, adenomiosis o sensibilización del dolor. Muchas veces coexisten varias causas.',
-      },
-      {
-        question: '¿Cómo ayuda la kinesiología de piso pélvico?',
-        answer:
-          'Permite relajar y reeducar los músculos del piso pélvico, disminuir la hipersensibilidad y recuperar la función sexual de forma gradual, junto al tratamiento médico cuando corresponde.',
       },
     ],
     title: 'Dolor en actividad sexual',
