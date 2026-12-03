@@ -8,4 +8,8 @@ Follow [FORM_DEPLOYMENT.md](FORM_DEPLOYMENT.md) to activate the Hostinger-hosted
 
 The ordered implementation and verification record is in [form_security_implementation.md](form_security_implementation.md).
 
+## SEO and AI-assistant visibility
+
+Pages are prerendered to static HTML at build time, with per-page metadata, structured data, `robots.txt`, `sitemap.xml` and `llms.txt`. See [SEO.md](SEO.md) for how it works and the post-deployment checks, and [SEO_CONTENT_REVIEW.md](SEO_CONTENT_REVIEW.md) for the clinical copy awaiting approval.
+
 

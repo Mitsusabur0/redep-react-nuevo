@@ -12,6 +12,8 @@ await cp(join(serverRoot, 'api'), join(distRoot, 'api'), {
   force: true,
 });
 await copyFile(join(serverRoot, 'public-root.htaccess'), join(distRoot, '.htaccess'));
+await mkdir(join(distRoot, 'assets'), { recursive: true });
+await copyFile(join(serverRoot, 'assets.htaccess'), join(distRoot, 'assets', '.htaccess'));
 
-console.log('Packaged the contact API and Hostinger .htaccess into dist.');
+console.log('Packaged the contact API and Hostinger .htaccess files into dist.');
 

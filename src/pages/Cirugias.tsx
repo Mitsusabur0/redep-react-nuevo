@@ -4,25 +4,22 @@ import { ArrowRight, Layers } from 'lucide-react';
 import { CTAButton } from '../components/CTAButton';
 import { PageHero } from '../components/PageHero';
 import { Callout } from '../components/Callout';
+import { FaqList } from '../components/FaqList';
+import { MedicalReviewNote } from '../components/MedicalReviewNote';
 import { SURGERIES } from '../data/content';
 import { useReveal } from '../hooks/useReveal';
 
+type Surgery = (typeof SURGERIES)[number];
+
 export default function Cirugias() {
   const location = useLocation();
-
-  const [active, setActive] = useState(() => {
-    return getSelectedSurgeryId() ?? SURGERIES[0].id;
-  });
+  // Start from the first topic on both server and client so hydration matches; the URL selection is applied after mount.
+  const [active, setActive] = useState(SURGERIES[0].id);
 
   useEffect(() => {
-    const selected = getSelectedSurgeryId();
+    const selected = getSelectedSurgeryId(location.search, location.hash);
     if (selected) setActive(selected);
   }, [location.search, location.hash]);
-
-  const current = SURGERIES.find((s) => s.id === active) ?? SURGERIES[0];
-  const hasDetailContent = Boolean(
-    current.steps || current.subParts || current.options || current.callout || current.reference,
-  );
 
   return (
     <>
@@ -39,12 +36,14 @@ export default function Cirugias() {
             {/* Side nav */}
             <aside className="lg:sticky lg:top-24 lg:self-start">
               <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-wider text-ink-400">Temas</p>
-              <nav className="flex flex-row flex-wrap gap-2 lg:flex-col">
+              <nav className="flex flex-row flex-wrap gap-2 lg:flex-col" aria-label="Cirugías">
                 {SURGERIES.map((s, i) => (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => setActive(s.id)}
+                    aria-controls={s.id}
+                    aria-pressed={active === s.id}
                     className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-medium transition-all ${
                       active === s.id
                         ? 'bg-sage-600 text-white shadow-soft'
@@ -64,121 +63,139 @@ export default function Cirugias() {
               </nav>
             </aside>
 
-            {/* Detail panel */}
-            <div key={current.id} className="animate-fade-in">
-              <div className="overflow-hidden rounded-4xl bg-white shadow-card ring-1 ring-sand-200">
-                <div className="grid gap-0 md:grid-cols-2">
-                  <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto">
-                    <img
-                      src={current.image}
-                      alt={current.imageAlt}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="p-7 md:p-10">
-                    <h2 className="text-2xl font-semibold leading-tight text-ink-900 md:text-3xl">
-                      {current.detailTitle ?? current.title}
-                    </h2>
-                    <p className="mt-4 leading-relaxed text-ink-600">{current.intro}</p>
-                  </div>
-                </div>
-
-                {hasDetailContent && (
-                  <div className="border-t border-sand-200 p-7 md:p-10">
-                  {/* Endometriosis: 6-step journey */}
-                  {current.steps && <StepJourney steps={current.steps} />}
-
-                  {/* Histerectomía: sub-parts */}
-                  {current.subParts && (
-                    <div className="grid gap-5 md:grid-cols-3">
-                      {current.subParts.map((part) => (
-                        <div key={part.title} className="rounded-2xl p-5 ring-1 ring-sand-200">
-                          <h3 className="font-display text-lg font-semibold text-sage-800">{part.title}</h3>
-                          <p className="mt-2 text-sm leading-relaxed text-ink-600">{part.text}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Preservación uterina: two options */}
-                  {current.options && (
-                    <div className="grid gap-5 md:grid-cols-2">
-                      {current.options.map((opt) => (
-                        <div key={opt.title} className="rounded-2xl p-6 ring-1 ring-sand-200">
-                          <div className="mb-3 flex items-center gap-2">
-                            <Layers className="h-5 w-5 text-sage-600" />
-                            <h3 className="font-display text-lg font-semibold text-sage-800">{opt.title}</h3>
-                          </div>
-                          <p className="text-sm leading-relaxed text-ink-600">{opt.text}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {current.id === 'endometriosis-multidisciplinaria' && (
-                    <div className="mt-8 max-w-3xl space-y-3">
-                      <p className="font-semibold leading-relaxed text-ink-900">
-                        No toda endometriosis se opera. El tratamiento médico resuelve muchos casos; la cirugía se
-                        reserva para indicaciones precisas, en un equipo especializado.
-                      </p>
-                      <p className="leading-relaxed text-ink-600">
-                        Cirugías realizadas por el Dr. Mauricio Correa junto a un equipo de referencia: ginecología,
-                        urología, coloproctología, cirugía de pared, entre otros.
-                      </p>
-                    </div>
-                  )}
-
-                  {current.id === 'histerectomia' && current.callout && (
-                    <p className="mt-8 max-w-3xl leading-relaxed text-ink-600">{current.callout}</p>
-                  )}
-
-                  {/* Callouts + reference */}
-                  {current.callout && !['endometriosis-multidisciplinaria', 'histerectomia'].includes(current.id) && (
-                    <div className="mt-8">
-                      <Callout variant="note" title="Nota destacada">
-                        {current.callout}
-                      </Callout>
-                    </div>
-                  )}
-                  {current.reference && (
-                    <div className="mt-10">
-                      <Callout
-                        variant="reference"
-                        title={current.reference.label}
-                        className="[&_a]:text-base [&_div:last-child]:text-base [&_p]:mb-2 [&_p]:text-lg"
-                      >
-                        <a
-                          href={current.reference.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="link-underline"
-                        >
-                          {current.reference.text}
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </a>
-                      </Callout>
-                    </div>
-                  )}
-                  </div>
-                )}
-              </div>
+            {/* Every topic is in the page markup (for search engines and AI assistants); only the selected one is shown. */}
+            <div>
+              {SURGERIES.map((surgery) => (
+                <SurgeryPanel key={surgery.id} surgery={surgery} isActive={surgery.id === active} />
+              ))}
+              <MedicalReviewNote />
             </div>
           </div>
         </div>
       </section>
 
       <SurgeryContactCTA />
-
-      {/* Hidden anchors preserve compatibility with direct hash links. */}
-      <AnchorSections />
     </>
   );
 }
 
-function getSelectedSurgeryId() {
-  const params = new URLSearchParams(window.location.search);
-  const selected = params.get('seleccion') ?? window.location.hash.replace('#', '');
+function SurgeryPanel({ surgery, isActive }: { surgery: Surgery; isActive: boolean }) {
+  const hasDetailContent = Boolean(
+    surgery.steps || surgery.subParts || surgery.options || surgery.callout || surgery.reference,
+  );
+
+  return (
+    <article id={surgery.id} hidden={!isActive} className="animate-fade-in scroll-mt-28">
+      <div className="overflow-hidden rounded-4xl bg-white shadow-card ring-1 ring-sand-200">
+        <div className="grid gap-0 md:grid-cols-2">
+          <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto">
+            <img
+              src={surgery.image}
+              alt={surgery.imageAlt}
+              className="h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="p-7 md:p-10">
+            <h2 className="text-2xl font-semibold leading-tight text-ink-900 md:text-3xl">
+              {surgery.detailTitle ?? surgery.title}
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-600">{surgery.intro}</p>
+          </div>
+        </div>
+
+        {hasDetailContent && (
+          <div className="border-t border-sand-200 p-7 md:p-10">
+          {/* Endometriosis: 6-step journey */}
+          {surgery.steps && <StepJourney steps={surgery.steps} />}
+
+          {/* Histerectomía: sub-parts */}
+          {surgery.subParts && (
+            <div className="grid gap-5 md:grid-cols-3">
+              {surgery.subParts.map((part) => (
+                <div key={part.title} className="rounded-2xl p-5 ring-1 ring-sand-200">
+                  <h3 className="font-display text-lg font-semibold text-sage-800">{part.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-600">{part.text}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Preservación uterina: two options */}
+          {surgery.options && (
+            <div className="grid gap-5 md:grid-cols-2">
+              {surgery.options.map((opt) => (
+                <div key={opt.title} className="rounded-2xl p-6 ring-1 ring-sand-200">
+                  <div className="mb-3 flex items-center gap-2">
+                    <Layers className="h-5 w-5 text-sage-600" />
+                    <h3 className="font-display text-lg font-semibold text-sage-800">{opt.title}</h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-ink-600">{opt.text}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {surgery.id === 'endometriosis-multidisciplinaria' && (
+            <div className="mt-8 max-w-3xl space-y-3">
+              <p className="font-semibold leading-relaxed text-ink-900">
+                No toda endometriosis se opera. El tratamiento médico resuelve muchos casos; la cirugía se
+                reserva para indicaciones precisas, en un equipo especializado.
+              </p>
+              <p className="leading-relaxed text-ink-600">
+                Cirugías realizadas por el Dr. Mauricio Correa junto a un equipo de referencia: ginecología,
+                urología, coloproctología, cirugía de pared, entre otros.
+              </p>
+            </div>
+          )}
+
+          {surgery.id === 'histerectomia' && surgery.callout && (
+            <p className="mt-8 max-w-3xl leading-relaxed text-ink-600">{surgery.callout}</p>
+          )}
+
+          {/* Callouts + reference */}
+          {surgery.callout && surgery.id !== 'histerectomia' && (
+            <div className="mt-8">
+              <Callout variant="note" title="Nota destacada">
+                {surgery.callout}
+              </Callout>
+            </div>
+          )}
+          {surgery.reference && (
+            <div className="mt-10">
+              <Callout
+                variant="reference"
+                title={surgery.reference.label}
+                className="[&_a]:text-base [&_div:last-child]:text-base [&_p]:mb-2 [&_p]:text-lg"
+              >
+                <a
+                  href={surgery.reference.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline"
+                >
+                  {surgery.reference.text}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </Callout>
+            </div>
+          )}
+          </div>
+        )}
+
+        {surgery.faq.length > 0 && (
+          <div className="border-t border-sand-200 p-7 md:p-10">
+            <FaqList items={surgery.faq} />
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function getSelectedSurgeryId(search: string, hash: string) {
+  const selected = new URLSearchParams(search).get('seleccion') ?? hash.replace('#', '');
   return SURGERIES.find((s) => s.id === selected)?.id;
 }
 
@@ -231,22 +248,6 @@ function StepJourney({ steps }: { steps: { title: string; text: string }[] }) {
           </li>
         ))}
       </ol>
-    </div>
-  );
-}
-
-/**
- * Hidden anchor targets so direct hash links (#id) land somewhere valid.
- * The interactive selector above is the primary UI; these ensure hash navigation works.
- */
-function AnchorSections() {
-  return (
-    <div className="sr-only" aria-hidden>
-      {SURGERIES.map((s) => (
-        <div key={s.id} id={s.id}>
-          {s.title}
-        </div>
-      ))}
     </div>
   );
 }

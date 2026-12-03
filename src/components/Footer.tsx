@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Youtube, MessageCircle } from 'lucide-react';
-import { NAV_LINKS } from '../data/content';
-import logoImage from '../assets/images/logo.png';
+import { NAV_LINKS, SOCIAL_LINKS } from '../data/content';
+import logoImage from '../assets/images/logo-small.webp';
+
+// Icons only render when their URL is set in SOCIAL_LINKS (src/data/content.tsx).
+const SOCIAL_ICONS = [
+  { label: 'WhatsApp', href: SOCIAL_LINKS.whatsapp, Icon: MessageCircle },
+  { label: 'Instagram', href: SOCIAL_LINKS.instagram, Icon: Instagram },
+  { label: 'YouTube', href: SOCIAL_LINKS.youtube, Icon: Youtube },
+];
 
 export function Footer() {
   return (
@@ -17,29 +24,18 @@ export function Footer() {
               <span className="font-display text-xl font-semibold text-white">REDEP Chile</span>
             </Link>
             <div className="mt-5 flex items-center gap-3">
-              <a
-                href="https://wa.me/56951798699"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-700 text-sand-100 transition-colors hover:bg-sage-600"
-              >
-                <MessageCircle className="h-4 w-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-700 text-sand-100 transition-colors hover:bg-sage-600"
-              >
-                <Instagram className="h-4 w-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="Youtube"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-700 text-sand-100 transition-colors hover:bg-sage-600"
-              >
-                <Youtube className="h-4 w-4" />
-              </a>
+              {SOCIAL_ICONS.filter((social) => social.href).map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-700 text-sand-100 transition-colors hover:bg-sage-600"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -85,7 +81,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-ink-700 pt-6">
-          <p className="text-center text-xs text-sand-200/50">
+          <p className="text-center text-xs text-sand-200/50" suppressHydrationWarning>
             {new Date().getFullYear()} REDEP Chile.
           </p>
         </div>

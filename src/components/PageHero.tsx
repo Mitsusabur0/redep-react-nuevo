@@ -1,5 +1,4 @@
 import { type ReactNode } from 'react';
-import { useReveal } from '../hooks/useReveal';
 
 interface PageHeroProps {
   title: ReactNode;
@@ -10,13 +9,13 @@ interface PageHeroProps {
 }
 
 export function PageHero({ title, subtitle, image, imageAlt = '', titleSize = 'large' }: PageHeroProps) {
-  const { ref, visible } = useReveal();
+  // No reveal animation: the page heading is the largest paint and must not wait for JS.
   const titleSizeClass =
     titleSize === 'small' ? 'text-3xl sm:text-4xl md:text-5xl' : 'text-4xl sm:text-5xl md:text-6xl';
 
   return (
     <section className="relative overflow-hidden bg-sand-50 pt-28 pb-14 md:pt-36 md:pb-20">
-      <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''} container-page relative`}>
+      <div className="container-page relative">
         <div className={`grid items-center gap-10 ${image ? 'lg:grid-cols-[1fr_0.72fr]' : ''}`}>
           <div>
             <h1

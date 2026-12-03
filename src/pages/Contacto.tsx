@@ -3,7 +3,7 @@ import { AlertCircle, Mail, MessageCircle, Instagram, Send, CheckCircle2, Loader
 import { PageHero } from '../components/PageHero';
 import { TurnstileWidget, type TurnstileWidgetHandle } from '../components/TurnstileWidget';
 import { useReveal } from '../hooks/useReveal';
-import contactImage from '../assets/images/contacto/contacto.jpg';
+import contactImage from '../assets/images/contacto/contacto.webp';
 
 const SUBJECTS = [
   'Consulta general',

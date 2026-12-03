@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/content';
-import logoImage from '../assets/images/logo.png';
+import logoImage from '../assets/images/logo-small.webp';
 
 export function Header() {
   const [open, setOpen] = useState(false);
